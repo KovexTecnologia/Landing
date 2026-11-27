@@ -25,7 +25,8 @@ pnpm typecheck
 | Dados da empresa, WhatsApp, e-mail, prazo de resposta, links das lojas | `lib/site.ts` |
 | Cores, tipografia, escala de espaço e o vidro em 3D | `app/globals.css` |
 | Uma seção por arquivo | `components/` |
-| Política de privacidade | `app/privacidade/page.tsx` |
+| Política de privacidade do site | `app/privacidade/page.tsx` |
+| Políticas dos apps (exigidas pelo Google Play) | `app/turntap/privacidade/page.tsx` e `app/balanco/privacidade/page.tsx` (ver "Políticas dos apps") |
 | Imagem de compartilhamento | `docs/og/og.html` (gera `app/opengraph-image.png` e `app/twitter-image.png`; em 2026-11-10 saiu do Chrome sem janela: `chrome --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=5000 --screenshot=og.png file:///.../docs/og/og.html`) |
 | Capturas do MakerDesk (painel, app e site) | `public/products/makerdesk-relatorios.png`, `makerdesk-app.png` e `makerdesk-landing.png` |
 | Anúncio do atendente no Instagram (Reels com narração, capa, carrossel, story) | `docs/reels/` (roteiro, regras e como gerar de novo em `docs/reels/roteiro-reels.md`; arquivos prontos em `docs/reels/saida/`). O anúncio não mostra preço, ao contrário da página. **Estado em 18/11/2026:** a pasta `docs/reels/` hoje só tem o vídeo publicado (`WhatsApp Video 2026-11-18 at 18.29.25.mp4`, 1080x1920, 36,5 s, com áudio) e a capa do reel (`capa-reel.png`, quadro de 4 s com o título); `roteiro-reels.md` e `saida/` não estão na pasta. Ao publicar o vídeo pelo Instagram na web, escolha **9:16** em "Cortar" (o padrão é 1:1 e corta topo e base) e envie a capa por "Selecionar do computador" (a capa de um reel já publicado não se edita na web). Detalhes e a troca do criativo do anúncio no README do WhatsappBot |
@@ -85,6 +86,26 @@ pesos e espaços da escala de 4px (1, 2, 3, 4, 6, 8, 12, 16 e 24, mais `secao` e
 Toda animação respeita quem pediu menos movimento no sistema, e o conteúdo aparece completo sem
 JavaScript.
 
+## Políticas dos apps
+
+Cada app publicado na Play tem a sua política aqui. Os endereços estão cadastrados na Play Console (o do
+Balanço também é aberto de dentro do app), então **não mude o endereço**. Os fatos vêm do código de cada app:
+mudou o que ele lê, guarda ou envia, a página muda **antes** de a versão ser publicada.
+
+| App | Endereço | Repositório do app |
+|---|---|---|
+| TurnTap | `/turntap/privacidade` | `watch-navigation` |
+| Balanço | `/balanco/privacidade` (no ar desde 27/11/2026) | `Finance` (cópia de referência em `publicacao/politica-de-privacidade.md`; mudou uma, mude a outra) |
+
+Página nova de política: copie a estrutura de uma das duas e inclua o endereço em `app/sitemap.ts`.
+
+## Dependências
+
+`pnpm audit` mostra as falhas conhecidas. Em 27/11/2026 o Next.js e o `eslint-config-next` foram para a
+16.4.6 e o `typescript-eslint` foi atualizado, e a auditoria ficou sem avisos. Depois de atualizar, rode
+`pnpm install --frozen-lockfile`, `pnpm typecheck`, `pnpm lint` e `pnpm build`, e suba o
+`pnpm-lock.yaml` junto.
+
 ## Domínios
 
 - **`kovex.com.br`** é o domínio principal (canonical, sitemap, JSON-LD).
@@ -128,7 +149,7 @@ ou passa a cair no spam.
 - Metadados, canonical, Open Graph e Twitter Card em `app/layout.tsx`.
 - JSON-LD em `components/JsonLd.tsx`: `Organization` com razão social, CNPJ, endereço, data de
   abertura, o MakerDesk como `brand` e os serviços como `makesOffer` (com `url` quando têm página);
-  `WebSite`; `BreadcrumbList` na política de privacidade e nas páginas de serviço; e `Service` em cada
+  `WebSite`; `BreadcrumbList` nas políticas de privacidade (a do site e as dos apps) e nas páginas de serviço; e `Service` em cada
   página de serviço. Não tem `sameAs` porque ainda não existem perfis em redes sociais.
 - `robots.txt` bloqueia os deploys de preview da Vercel.
 - Google Search Console desde 22/10/2026, como propriedade de Domínio verificada por registro TXT no
@@ -184,4 +205,5 @@ Hoje existem `/atendente-de-whatsapp-com-ia`, `/criacao-de-sites` e `/desenvolvi
   não pelo WhatsApp pessoal; entrou "Sem fidelidade" e a pergunta sobre passar de 2.000 respostas. Em 14/11,
   landing page e site viraram um serviço só, "páginas web", a partir de R$ 200 (home, abertura, rodapé, title e
   description, e a página `/criacao-de-sites`, que manteve o endereço); o WhatsApp do site passou para o número
-  oficial. Publicado em 14/11 (22:06) e conferido no ar em 15/11 (número, "páginas web", R$ 200, tabela de preços iguais ao plano). Em 15/11 a imagem de compartilhamento e o texto alternativo (`opengraph-image.png`, `twitter-image.png` e os `.alt.txt`) passaram a dizer "páginas web e apps"; **falta subir**.
+  oficial. Publicado em 14/11 (22:06) e conferido no ar em 15/11 (número, "páginas web", R$ 200, tabela de preços iguais ao plano). Em 15/11 a imagem de compartilhamento e o texto alternativo (`opengraph-image.png`, `twitter-image.png` e os `.alt.txt`) passaram a dizer "páginas web e apps"; **falta subir**. Em 27/11 entrou a política do app Balanço
+  (`/balanco/privacidade`) e o Next.js passou para a 16.4.6.
