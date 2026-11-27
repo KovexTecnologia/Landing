@@ -115,8 +115,9 @@ export default function PrivacidadeBalanco() {
                 outros arquivos. A Kovex não recebe a cópia.
               </p>
               <p>
-                O envio automático é do plano Premium; no plano Grátis é possível restaurar. São mantidas as 3 versões
-                mais recentes, uma por dia dos últimos 7 dias e uma por semana das últimas 4 semanas.
+                O envio automático é do plano Premium; no plano Grátis a cópia é enviada quando você toca em{' '}
+                <strong>Fazer backup agora</strong>. Restaurar é de todos os planos. São mantidas as 3 versões mais
+                recentes, uma por dia dos últimos 7 dias e uma por semana das últimas 4 semanas.
               </p>
               <p>
                 Desconectar a conta no app <strong>não apaga</strong> as cópias. Para apagá-las, abra o Google Drive no
