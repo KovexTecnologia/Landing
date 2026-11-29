@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/balanco/privacidade' },
 }
 
-const ATUALIZADA_EM = '27 de novembro de 2026'
+const ATUALIZADA_EM = '29 de novembro de 2026'
 
 /**
  * Política do app Balanço (Android, br.com.kovex.financas), exigida pelo Google
@@ -73,6 +73,12 @@ export default function PrivacidadeBalanco() {
                 os recebe e não tem como vê-los.
               </p>
               <p>
+                <strong>Comprovantes (fotos).</strong> Se você anexar a foto de um comprovante a um lançamento (pela
+                câmera ou pela galeria), ou ler um comprovante por foto, a imagem é reduzida e guardada no banco de
+                dados do app, junto do lançamento. Ela fica só no seu celular e entra nas suas cópias de segurança
+                (item 04). A Kovex não a recebe.
+              </p>
+              <p>
                 O backup automático do próprio Android é desligado para este app. As cópias dos seus dados são só as
                 descritas no item 04.
               </p>
@@ -109,7 +115,7 @@ export default function PrivacidadeBalanco() {
             <Clausula numero="04" titulo="Cópias de segurança">
               <p>
                 <strong>No Google Drive (opcional).</strong> Se você conectar sua conta Google, o app envia uma cópia
-                completa dos seus dados para a pasta privada do app no <strong>seu</strong> Google Drive, por conexão
+                completa dos seus dados, incluindo os comprovantes anexados, para a pasta privada do app no <strong>seu</strong> Google Drive, por conexão
                 criptografada (HTTPS). A cópia não tem senha própria do app: quem tiver acesso à sua conta Google e
                 usar este app pode restaurá-la. O app pede somente a permissão para essa pasta própria e não vê os seus
                 outros arquivos. A Kovex não recebe a cópia.
@@ -125,7 +131,7 @@ export default function PrivacidadeBalanco() {
               </p>
               <p>
                 <strong>Em arquivo (opcional).</strong> Você pode salvar uma cópia num arquivo, no local que escolher.
-                Esse arquivo <strong>não tem senha</strong>: quem o tiver consegue ver os seus dados.
+                Esse arquivo <strong>não tem senha</strong>: quem o tiver consegue ver os seus dados e os comprovantes anexados.
               </p>
               <p>
                 <strong>Cópias de proteção.</strong> Antes de restaurar um backup, o app guarda no próprio aparelho uma
@@ -153,8 +159,10 @@ export default function PrivacidadeBalanco() {
               </p>
               <p>
                 <strong>Google ML Kit (leitura de comprovantes).</strong> A leitura de uma foto ou print é feita no
-                próprio aparelho, e a imagem não é enviada nem guardada pelo app; o texto reconhecido é guardado para
-                você conferir. A biblioteca do Google envia ao Google dados de diagnóstico e uso, como modelo e sistema
+                próprio aparelho, e a imagem não é enviada à Kovex nem a terceiros. Se você usar{' '}
+                <strong>Ler comprovante</strong>, a foto (reduzida) fica guardada no app junto do lançamento que você
+                criar, como descrito no item 02, e o texto reconhecido é guardado para você conferir. A biblioteca do
+                Google envia ao Google dados de diagnóstico e uso, como modelo e sistema
                 do aparelho, versão do app, identificador da instalação, desempenho e códigos de erro.
               </p>
               <p>O Balanço não vende dados, não faz publicidade e não usa ferramentas de análise próprias.</p>
@@ -162,8 +170,8 @@ export default function PrivacidadeBalanco() {
 
             <Clausula numero="06" titulo="Arquivos que você escolhe">
               <p>
-                A leitura de extratos (OFX), de arquivos CSV e de comprovantes só acontece com os arquivos que você
-                selecionar. A exportação de relatórios grava no local que você escolher.
+                A leitura de extratos (OFX), de arquivos CSV e de comprovantes, e as fotos que você anexar, só
+                acontecem com os arquivos que você selecionar ou com a foto que você tirar. A exportação de relatórios grava no local que você escolher.
               </p>
             </Clausula>
 
@@ -173,14 +181,17 @@ export default function PrivacidadeBalanco() {
                 celular</strong>, para o bloqueio do app: quem confere a sua digital é o Android, e o app não a recebe.{' '}
                 <strong>Notificações</strong>, para os avisos de contas a vencer e de entradas para conferir.{' '}
                 <strong>Acesso a notificações</strong>, para a leitura descrita no item 03.{' '}
-                <strong>Serviço em segundo plano</strong>, para manter essa leitura funcionando.
+                <strong>Serviço em segundo plano</strong>, para manter essa leitura funcionando. O Balanço{' '}
+                <strong>não pede permissão de câmera</strong>: para fotografar um comprovante ele abre o app de câmera
+                do seu celular e recebe só a foto que você confirmar.
               </p>
             </Clausula>
 
             <Clausula numero="08" titulo="Por quanto tempo os dados ficam">
               <p>
                 No aparelho, até você apagar os dados do app ou desinstalá-lo. Itens apagados dentro do app são
-                marcados como apagados e podem permanecer no banco de dados até lá. No Google Drive, pelo prazo do item
+                marcados como apagados e podem permanecer no banco de dados até lá; já os comprovantes são apagados de
+                verdade quando você remove o comprovante ou o lançamento. No Google Drive, pelo prazo do item
                 04 ou até você excluí-los. Os dados de assinatura são mantidos pelo RevenueCat e pela Google Play
                 enquanto necessários para a compra e para as obrigações legais.
               </p>
