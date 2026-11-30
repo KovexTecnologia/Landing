@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/balanco/privacidade' },
 }
 
-const ATUALIZADA_EM = '29 de novembro de 2026'
+const ATUALIZADA_EM = '30 de novembro de 2026'
 
 /**
  * Política do app Balanço (Android, br.com.kovex.financas), exigida pelo Google
@@ -79,8 +79,21 @@ export default function PrivacidadeBalanco() {
                 (item 04). A Kovex não a recebe.
               </p>
               <p>
+                <strong>Sugestão de categoria.</strong> Para sugerir a categoria de um lançamento novo, o app compara o
+                nome do lugar com as palavras dos seus próprios lançamentos e com uma lista de lojas e palavras comuns
+                que já vem dentro do app. Isso é feito no seu celular, não envia nada para fora e não guarda nada além
+                do que você já lançou.
+              </p>
+              <p>
+                <strong>Cópia de segurança no próprio aparelho.</strong> Para o caso de o banco de dados do app ficar
+                danificado, o app guarda, na área privada dele no seu celular, até 2 cópias recentes dos seus dados
+                (cerca de uma por dia) e, se o banco chegar a se danificar, o arquivo danificado (só o mais recente).
+                Essas cópias nunca saem do celular: não vão para o Google Drive nem para a Kovex. Elas são apagadas
+                quando você restaura um backup, apaga os dados do app ou o desinstala.
+              </p>
+              <p>
                 O backup automático do próprio Android é desligado para este app. As cópias dos seus dados são só as
-                descritas no item 04.
+                descritas neste item e no item 04.
               </p>
             </Clausula>
 
@@ -95,13 +108,22 @@ export default function PrivacidadeBalanco() {
                 Só é guardada a notificação que traz um valor em reais e não é reconhecida como código, senha, oferta,
                 promoção, fatura a vencer ou aviso de limite. Dela ficam o texto, o nome do app de origem, o valor, o
                 estabelecimento (quando identificado) e a data. As demais notificações são ignoradas e não são
-                guardadas.
+                guardadas, com uma exceção, descrita mais abaixo.
               </p>
               <p>
                 <strong>
                   Isso pode incluir mensagens de conversa e SMS que citem um valor em reais
                 </strong>
                 , junto com o nome de quem enviou, se ele aparecer na notificação.
+              </p>
+              <p>
+                <strong>A exceção, para você poder achar um gasto que o app deixou passar:</strong> o texto de uma
+                notificação que tem valor em reais e parece uma movimentação (ou veio de um app de banco ou de SMS),
+                mas que o app não transformou em entrada, fica numa lista <strong>só neste celular</strong>, junto do
+                motivo, por até 14 dias e no máximo 30 avisos. Essa lista não vai para o backup, nem para o Google
+                Drive, nem para a Kovex. Você a vê em <strong>Entradas dos bancos, Avisos que ficaram de fora</strong>,
+                pode copiar o texto para mostrar a alguém e pode apagar tudo. Notificações que parecem trazer código de
+                segurança, senha ou token <strong>nunca</strong> entram nessa lista.
               </p>
               <p>
                 Nada vira lançamento sozinho: a entrada fica numa fila para você conferir. O texto fica no seu celular
@@ -135,7 +157,8 @@ export default function PrivacidadeBalanco() {
               </p>
               <p>
                 <strong>Cópias de proteção.</strong> Antes de restaurar um backup, o app guarda no próprio aparelho uma
-                cópia dos dados anteriores (até 3).
+                cópia dos dados anteriores (até 3). Além dela, o app mantém no aparelho as cópias recentes descritas no item 02,
+                para o caso de o banco de dados ficar danificado. Todas essas cópias ficam só no seu celular.
               </p>
               <p>
                 O uso e a transferência, pelo Balanço, de informações recebidas das APIs do Google obedecem à{' '}
@@ -158,20 +181,34 @@ export default function PrivacidadeBalanco() {
                 técnicos como idioma e moeda.
               </p>
               <p>
-                <strong>Google ML Kit (leitura de comprovantes).</strong> A leitura de uma foto ou print é feita no
+                <strong>Google ML Kit e leitor de códigos (leitura de comprovantes, QR e boleto).</strong> A leitura de uma foto ou print é feita no
                 próprio aparelho, e a imagem não é enviada à Kovex nem a terceiros. Se você usar{' '}
                 <strong>Ler comprovante</strong>, a foto (reduzida) fica guardada no app junto do lançamento que você
-                criar, como descrito no item 02, e o texto reconhecido é guardado para você conferir. A biblioteca do
-                Google envia ao Google dados de diagnóstico e uso, como modelo e sistema
-                do aparelho, versão do app, identificador da instalação, desempenho e códigos de erro.
+                criar, como descrito no item 02, e o texto reconhecido é guardado para você conferir. Ao usar{' '}
+                <strong>Ler QR ou boleto</strong>, quem usa a câmera é a tela de leitura de códigos da Google, que faz
+                parte do Google Play Services: o app não recebe a imagem, só o texto do código. As bibliotecas do Google
+                enviam ao Google dados de diagnóstico e uso, como modelo e sistema do aparelho, versão do app,
+                identificador da instalação, desempenho e códigos de erro.
               </p>
               <p>O Balanço não vende dados, não faz publicidade e não usa ferramentas de análise próprias.</p>
             </Clausula>
 
-            <Clausula numero="06" titulo="Arquivos que você escolhe">
+            <Clausula numero="06" titulo="Arquivos e códigos que você escolhe">
               <p>
                 A leitura de extratos (OFX), de arquivos CSV e de comprovantes, e as fotos que você anexar, só
                 acontecem com os arquivos que você selecionar ou com a foto que você tirar. A exportação de relatórios grava no local que você escolher.
+              </p>
+              <p>
+                <strong>Códigos de Pix e boleto.</strong> Ao ler um QR do Pix, um Pix copia e cola ou um boleto (pela
+                câmera, ou colando o código, caso em que o app lê a área de transferência somente quando você toca em{' '}
+                <strong>Colar código</strong>), o app extrai o valor, o nome do recebedor e a cidade e cria uma entrada
+                para você conferir, sem usar a internet. A <strong>chave Pix</strong> que vem no código (que pode ser
+                CPF, telefone ou e-mail) não é guardada.
+              </p>
+              <p>
+                <strong>Extratos.</strong> Ao ler um extrato, o app compara as transações com os seus lançamentos, no
+                próprio celular, para não duplicar o que já está lançado e para mostrar o que está lançado e não
+                aparece no extrato. A conta que você escolher para o extrato é usada só nessa comparação.
               </p>
             </Clausula>
 
@@ -183,7 +220,8 @@ export default function PrivacidadeBalanco() {
                 <strong>Acesso a notificações</strong>, para a leitura descrita no item 03.{' '}
                 <strong>Serviço em segundo plano</strong>, para manter essa leitura funcionando. O Balanço{' '}
                 <strong>não pede permissão de câmera</strong>: para fotografar um comprovante ele abre o app de câmera
-                do seu celular e recebe só a foto que você confirmar.
+                do seu celular e recebe só a foto que você confirmar; para ler um QR ou código de barras, quem usa a
+                câmera é a tela de leitura da Google (Google Play Services), e o app recebe só o texto do código.
               </p>
             </Clausula>
 
@@ -191,7 +229,9 @@ export default function PrivacidadeBalanco() {
               <p>
                 No aparelho, até você apagar os dados do app ou desinstalá-lo. Itens apagados dentro do app são
                 marcados como apagados e podem permanecer no banco de dados até lá; já os comprovantes são apagados de
-                verdade quando você remove o comprovante ou o lançamento. No Google Drive, pelo prazo do item
+                verdade quando você remove o comprovante ou o lançamento. As cópias de segurança do próprio aparelho (item 02)
+                são trocadas por outras mais novas (ficam só as 2 mais recentes) e apagadas quando você restaura um
+                backup. A lista de avisos que ficaram de fora (item 03) apaga sozinha o que tem mais de 14 dias. No Google Drive, pelo prazo do item
                 04 ou até você excluí-los. Os dados de assinatura são mantidos pelo RevenueCat e pela Google Play
                 enquanto necessários para a compra e para as obrigações legais.
               </p>
